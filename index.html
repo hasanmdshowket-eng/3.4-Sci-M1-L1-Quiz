@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Exam — Science & Technology in Daily Lives</title>
+
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #5f6b76;
+      --paper: #fffdf8;
+      --cream: #f8f1e6;
+      --gold: #b8872f;
+      --blue: #163b5c;
+      --teal: #2f6f73;
+      --green: #46745a;
+      --rose: #8b3a3a;
+      --line: #d8c8a8;
+      --soft-blue: #eaf2f6;
+      --soft-gold: #fbf2db;
+      --soft-green: #edf6f2;
+      --soft-rose: #f8eeee;
+      --shadow: rgba(26, 36, 47, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", Times, serif;
+      color: var(--ink);
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at top left, rgba(184, 135, 47, 0.15), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(47, 111, 115, 0.13), transparent 35%),
+        linear-gradient(135deg, #f4efe6 0%, #e8edf0 100%);
+    }
+
+    .page {
+      max-width: 1240px;
+      margin: 40px auto;
+      padding: 42px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 24px 60px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 2px solid rgba(184, 135, 47, 0.25);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .page::after {
+      content: "PRACTICE EXAM · K · S · A";
+      position: absolute;
+      right: -120px;
+      bottom: 46px;
+      transform: rotate(-90deg);
+      color: rgba(22, 59, 92, 0.055);
+      font-size: 39px;
+      font-weight: bold;
+      letter-spacing: 5px;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: white;
+      padding: 36px 32px 40px;
+      border-radius: 20px;
+      background:
+        linear-gradient(120deg, rgba(22, 59, 92, 0.97), rgba(47, 111, 115, 0.94)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='1.1'%3E%3Ccircle cx='85' cy='85' r='52'/%3E%3Cpath d='M30 85h110M85 30v110M48 48l74 74M122 48l-74 74'/%3E%3Crect x='48' y='112' width='74' height='24' rx='5'/%3E%3C/g%3E%3C/svg%3E");
+      box-shadow: 0 18px 38px rgba(22, 59, 92, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 13px;
+      padding: 6px 17px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.13);
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 4.2vw, 56px);
+      line-height: 1.08;
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle {
+      margin: 15px auto 0;
+      max-width: 930px;
+      color: rgba(255, 255, 255, 0.94);
+      font-size: 20px;
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 15.5px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      margin-top: 30px;
+    }
+
+    section {
+      margin: 30px 0;
+      padding: 26px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(216, 200, 168, 0.82);
+      box-shadow: 0 10px 24px rgba(31, 41, 51, 0.06);
+    }
+
+    section.blue {
+      background: linear-gradient(135deg, var(--soft-blue), #fffdf8 64%);
+    }
+
+    section.gold {
+      background: linear-gradient(135deg, var(--soft-gold), #fffdf8 64%);
+    }
+
+    section.green {
+      background: linear-gradient(135deg, var(--soft-green), #fffdf8 64%);
+    }
+
+    section.rose {
+      background: linear-gradient(135deg, var(--soft-rose), #fffdf8 64%);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(184, 135, 47, 0.35);
+      color: var(--blue);
+    }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      font-size: 21px;
+      font-weight: bold;
+      box-shadow: 0 6px 14px rgba(22, 59, 92, 0.25);
+      flex: 0 0 auto;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 29px;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      background: white;
+      border: 1px solid rgba(216, 200, 168, 0.95);
+      border-left: 6px solid var(--gold);
+      border-radius: 16px;
+      padding: 17px;
+      min-height: 115px;
+      box-shadow: 0 8px 18px rgba(31, 41, 51, 0.045);
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .info-card span {
+      font-size: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: bold;
+      border: 1px solid rgba(216, 200, 168, 0.95);
+      background: white;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+
+    .tag.k {
+      background: #eaf2f6;
+      color: #163b5c;
+    }
+
+    .tag.s {
+      background: #edf6f2;
+      color: #2f6f73;
+    }
+
+    .tag.a {
+      background: #f8eeee;
+      color: #8b3a3a;
+    }
+
+    .instruction-box {
+      padding: 20px 22px;
+      background: #102f4a;
+      color: white;
+      border-radius: 18px;
+      border-left: 8px solid var(--gold);
+      font-size: 18px;
+      box-shadow: 0 12px 26px rgba(22, 59, 92, 0.18);
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .question-card {
+      background: white;
+      border: 1px solid rgba(216, 200, 168, 0.95);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 10px 20px rgba(31, 41, 51, 0.055);
+      break-inside: avoid;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--blue), var(--teal), var(--gold));
+    }
+
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+
+    .qno {
+      font-weight: bold;
+      color: var(--blue);
+      font-size: 18px;
+    }
+
+    .question-text {
+      font-size: 17.5px;
+      margin: 8px 0 10px;
+      color: var(--ink);
+    }
+
+    .options {
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    .options li {
+      margin: 5px 0;
+      padding-left: 2px;
+    }
+
+    .answer-line {
+      margin-top: 12px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(184, 135, 47, 0.45);
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 14px;
+      box-shadow: 0 8px 20px rgba(31, 41, 51, 0.055);
+    }
+
+    th {
+      background: linear-gradient(120deg, var(--blue), var(--teal));
+      color: white;
+      padding: 13px 12px;
+      text-align: left;
+      font-size: 16px;
+      vertical-align: top;
+    }
+
+    td {
+      padding: 12px;
+      border: 1px solid #eadfc9;
+      vertical-align: top;
+      font-size: 16px;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fffaf0;
+    }
+
+    details {
+      margin-top: 18px;
+      background: #fffaf0;
+      border: 1px solid rgba(216, 200, 168, 0.95);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .answer-key-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .answer-chip {
+      padding: 8px;
+      text-align: center;
+      border-radius: 10px;
+      background: white;
+      border: 1px solid rgba(216, 200, 168, 0.95);
+      font-weight: bold;
+    }
+
+    .download-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      background: #102f4a;
+      color: white;
+      padding: 22px;
+      border-radius: 18px;
+      border-left: 8px solid var(--gold);
+      margin-top: 18px;
+    }
+
+    .download-panel h3 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .download-panel p {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 720px;
+    }
+
+    .download-button {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 34px;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px dashed rgba(184, 135, 47, 0.55);
+      font-size: 15.5px;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        margin: 0;
+        max-width: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      section,
+      .question-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+
+      .download-panel {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .page {
+        margin: 18px;
+        padding: 24px;
+      }
+
+      .overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .answer-key-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .overview-grid,
+      .answer-key-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <header>
+      <div class="eyebrow">Practice Exam · 40 Multiple-Choice Questions</div>
+      <h1>Science &amp; Technology in Daily Lives</h1>
+      <p class="subtitle">
+        Module 1 · Grade 9 SMBP 3.4 · K–S–A Aligned · Choose the Best Answer
+      </p>
+
+      <div class="meta-strip">
+        <span class="pill">Practice Exam: 25 minutes</span>
+        <span class="pill">Total: 40 questions</span>
+        <span class="pill">Knowledge: 18</span>
+        <span class="pill">Skill: 17</span>
+        <span class="pill">Attitude: 5</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="blue">
+        <div class="section-title">
+          <span class="num">1</span>
+          <h2>Exam Overview</h2>
+        </div>
+
+        <div class="overview-grid">
+          <div class="info-card">
+            <strong>Module</strong>
+            <span>Science &amp; Technology in Daily Lives</span>
+          </div>
+
+          <div class="info-card">
+            <strong>Class</strong>
+            <span>Grade 9 · SMBP 3.4</span>
+          </div>
+
+          <div class="info-card">
+            <strong>Format</strong>
+            <span>40 Multiple-Choice Questions</span>
+          </div>
+
+          <div class="info-card">
+            <strong>Time</strong>
+            <span>25-minute practice exam</span>
+          </div>
+
+          <div class="info-card">
+            <strong>Knowledge</strong>
+            <span>18 items · vocabulary, eras, EDP concepts</span>
+          </div>
+
+          <div class="info-card">
+            <strong>Skill</strong>
+            <span>17 items · application and matching</span>
+          </div>
+
+          <div class="info-card">
+            <strong>Attitude</strong>
+            <span>5 items · feedback, perseverance, collaboration</span>
+          </div>
+
+          <div class="info-card">
+            <strong>Total Score</strong>
+            <span>40 points</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="gold">
+        <div class="section-title">
+          <span class="num">2</span>
+          <h2>Student Instructions</h2>
+        </div>
+
+        <div class="instruction-box">
+          Read each question carefully and choose the best answer: A, B, C, or D.
+          Work independently. If two answers seem possible, choose the one that best matches
+          the vocabulary, Engineering Design Process, industry application, or K–S–A learning target.
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <span class="num">3</span>
+          <h2>Answer Sheet</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Questions</th>
+              <th>Answers</th>
+              <th>Questions</th>
+              <th>Answers</th>
+              <th>Questions</th>
+              <th>Answers</th>
+              <th>Questions</th>
+              <th>Answers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1–5</td><td>1 ___ 2 ___ 3 ___ 4 ___ 5 ___</td><td>6–10</td><td>6 ___ 7 ___ 8 ___ 9 ___ 10 ___</td><td>11–15</td><td>11 ___ 12 ___ 13 ___ 14 ___ 15 ___</td><td>16–20</td><td>16 ___ 17 ___ 18 ___ 19 ___ 20 ___</td></tr>
+            <tr><td>21–25</td><td>21 ___ 22 ___ 23 ___ 24 ___ 25 ___</td><td>26–30</td><td>26 ___ 27 ___ 28 ___ 29 ___ 30 ___</td><td>31–35</td><td>31 ___ 32 ___ 33 ___ 34 ___ 35 ___</td><td>36–40</td><td>36 ___ 37 ___ 38 ___ 39 ___ 40 ___</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="green">
+        <div class="section-title">
+          <span class="num">4</span>
+          <h2>Practice Exam Questions</h2>
+        </div>
+
+        <div class="exam-grid">
+
+          <div class="question-card"><div class="question-head"><span class="qno">1.</span><span class="tag k">K</span></div><p class="question-text">What is the systematic study of the natural world called?</p><ol class="options" type="A"><li>Art</li><li>Science</li><li>History</li><li>Technology</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">2.</span><span class="tag k">K</span></div><p class="question-text">Which term means applying scientific knowledge to solve problems?</p><ol class="options" type="A"><li>Innovation</li><li>Technology</li><li>Hypothesis</li><li>Prototype</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">3.</span><span class="tag k">K</span></div><p class="question-text">An “innovation” is best described as:</p><ol class="options" type="A"><li>A mistake</li><li>A new idea or product</li><li>An old tradition</li><li>A constraint</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">4.</span><span class="tag k">K</span></div><p class="question-text">What is the FIRST step of the EDP?</p><ol class="options" type="A"><li>Test</li><li>Define the problem</li><li>Improve</li><li>Create prototype</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">5.</span><span class="tag k">K</span></div><p class="question-text">In engineering, a “constraint” refers to:</p><ol class="options" type="A"><li>A success goal</li><li>A limitation like time or materials</li><li>A final product</li><li>A brainstorming method</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">6.</span><span class="tag k">K</span></div><p class="question-text">Which EDP step involves brainstorming without judging?</p><ol class="options" type="A"><li>Define</li><li>Plan</li><li>Imagine</li><li>Test</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">7.</span><span class="tag k">K</span></div><p class="question-text">Which era introduced the steam engine?</p><ol class="options" type="A"><li>Information Age</li><li>Intelligence Age</li><li>Industrial Age</li><li>Digital Age</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">8.</span><span class="tag k">K</span></div><p class="question-text">AI, smartphones and gene editing belong to which era?</p><ol class="options" type="A"><li>Industrial Age</li><li>Information Age</li><li>Intelligence Age</li><li>Steam Age</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">9.</span><span class="tag s">S</span></div><p class="question-text">MRI scanners and telemedicine are used mostly in which industry?</p><ol class="options" type="A"><li>Agriculture</li><li>Entertainment</li><li>Healthcare</li><li>Logistics</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">10.</span><span class="tag s">S</span></div><p class="question-text">Drones, sensors and GM crops transform which industry?</p><ol class="options" type="A"><li>Energy</li><li>Healthcare</li><li>Agriculture</li><li>Entertainment</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">11.</span><span class="tag s">S</span></div><p class="question-text">GPS and delivery apps are essential to which industry?</p><ol class="options" type="A"><li>Logistics</li><li>Healthcare</li><li>Energy</li><li>Farming</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">12.</span><span class="tag k">K</span></div><p class="question-text">Which best differentiates science and technology?</p><ol class="options" type="A"><li>Science asks HOW, tech asks WHY</li><li>Science asks WHY, tech asks HOW</li><li>They are identical</li><li>Science only experiments</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">13.</span><span class="tag k">K</span></div><p class="question-text">What is a prototype?</p><ol class="options" type="A"><li>Final polished product</li><li>First working test model</li><li>A sketch without function</li><li>A financial constraint</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">14.</span><span class="tag s">S</span></div><p class="question-text">After testing reveals weaknesses, an engineer should:</p><ol class="options" type="A"><li>Stop working</li><li>Ignore the data</li><li>Improve the design and repeat</li><li>Discard all ideas</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">15.</span><span class="tag k">K</span></div><p class="question-text">Which cycle drives progress?</p><ol class="options" type="A"><li>Innovation → Science → Tech</li><li>Tech → Science → Failure</li><li>Science → Technology → Innovation</li><li>Constraint → Prototype → Test</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">16.</span><span class="tag k">K</span></div><p class="question-text">“Criteria” in the EDP are:</p><ol class="options" type="A"><li>Limitations only</li><li>Goals/conditions for success</li><li>Random ideas</li><li>The final report</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">17.</span><span class="tag k">K</span></div><p class="question-text">The EDP is best described as:</p><ol class="options" type="A"><li>A one-way straight line</li><li>A repeating cycle</li><li>A single experiment</li><li>A grading scale</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">18.</span><span class="tag k">K</span></div><p class="question-text">Which EDP step means “build the prototype”?</p><ol class="options" type="A"><li>Plan</li><li>Create</li><li>Ask</li><li>Improve</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">19.</span><span class="tag s">S</span></div><p class="question-text">Which EDP step means “check performance and gather data”?</p><ol class="options" type="A"><li>Imagine</li><li>Test</li><li>Define</li><li>Plan</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">20.</span><span class="tag s">S</span></div><p class="question-text">Solar cells, wind turbines and smart grids belong to which industry?</p><ol class="options" type="A"><li>Energy</li><li>Logistics</li><li>Healthcare</li><li>Agriculture</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">21.</span><span class="tag s">S</span></div><p class="question-text">Fiber optics, 5G and streaming algorithms power which industry?</p><ol class="options" type="A"><li>Energy</li><li>Entertainment</li><li>Agriculture</li><li>Healthcare</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">22.</span><span class="tag k">K</span></div><p class="question-text">The Information Age is most associated with:</p><ol class="options" type="A"><li>Steam engines</li><li>Computers and the Internet</li><li>Gene editing</li><li>Hand tools</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">23.</span><span class="tag s">S</span></div><p class="question-text">Which pairing is correct?</p><ol class="options" type="A"><li>Healthcare → drones</li><li>Logistics → MRI</li><li>Agriculture → GM crops</li><li>Energy → telemedicine</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">24.</span><span class="tag s">S</span></div><p class="question-text">A student loops back from “Improve” to “Test” again. This shows the EDP is:</p><ol class="options" type="A"><li>Linear</li><li>Iterative / cyclical</li><li>Finished</li><li>Incorrect</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">25.</span><span class="tag s">S</span></div><p class="question-text">Which is an example of a constraint in a design task?</p><ol class="options" type="A"><li>The colour you like</li><li>A $5 budget limit</li><li>A creative idea</li><li>A success goal</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">26.</span><span class="tag k">K</span></div><p class="question-text">Which question does science mainly ask?</p><ol class="options" type="A"><li>HOW to build it</li><li>WHY it happens</li><li>WHO sells it</li><li>WHEN to ship it</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">27.</span><span class="tag s">S</span></div><p class="question-text">Genetics and soil science underpin which industry?</p><ol class="options" type="A"><li>Agriculture</li><li>Entertainment</li><li>Logistics</li><li>Energy</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">28.</span><span class="tag s">S</span></div><p class="question-text">A team sketches a labelled design and lists materials. Which EDP step?</p><ol class="options" type="A"><li>Test</li><li>Plan</li><li>Improve</li><li>Define</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">29.</span><span class="tag s">S</span></div><p class="question-text">Why do engineers test prototypes?</p><ol class="options" type="A"><li>To skip planning</li><li>To gather data on performance</li><li>To finish faster</li><li>To avoid criteria</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">30.</span><span class="tag k">K</span></div><p class="question-text">Which is NOT one of the seven EDP steps?</p><ol class="options" type="A"><li>Imagine</li><li>Advertise</li><li>Define</li><li>Improve</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">31.</span><span class="tag s">S</span></div><p class="question-text">Robotics and materials science are key to which industry?</p><ol class="options" type="A"><li>Logistics</li><li>Healthcare</li><li>Entertainment</li><li>Agriculture</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">32.</span><span class="tag s">S</span></div><p class="question-text">Choosing among ideas using cost, time and materials happens when you:</p><ol class="options" type="A"><li>Define</li><li>Select and develop a solution</li><li>Present</li><li>Test only</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">33.</span><span class="tag s">S</span></div><p class="question-text">A good design balances criteria, or goals, with:</p><ol class="options" type="A"><li>Colours</li><li>Constraints, or limits</li><li>Advertising</li><li>Grades</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">34.</span><span class="tag a">A</span></div><p class="question-text">Which attitude best supports the EDP?</p><ol class="options" type="A"><li>Giving up after one failure</li><li>Perseverance and valuing feedback</li><li>Working alone always</li><li>Ignoring data</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">35.</span><span class="tag a">A</span></div><p class="question-text">A student honestly rates “I need more practice” on a reflection card. This shows:</p><ol class="options" type="A"><li>Cheating</li><li>Metacognition / self-awareness</li><li>Laziness</li><li>A constraint</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">36.</span><span class="tag a">A</span></div><p class="question-text">Cooperating and sharing tasks fairly in a lab group demonstrates:</p><ol class="options" type="A"><li>A skill only</li><li>A positive attitude/value</li><li>Knowledge only</li><li>A prototype</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">37.</span><span class="tag a">A</span></div><p class="question-text">Treating a failed prototype as useful feedback reflects which domain?</p><ol class="options" type="A"><li>Knowledge</li><li>Skill</li><li>Attitude</li><li>None</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">38.</span><span class="tag s">S</span></div><p class="question-text">Presenting your process clearly to classmates in English mainly develops:</p><ol class="options" type="A"><li>Only attitude</li><li>Communication skill</li><li>A constraint</li><li>A criterion</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">39.</span><span class="tag a">A</span></div><p class="question-text">Curiosity to ask “why is this happening?” at the Define step is an example of:</p><ol class="options" type="A"><li>An attitude driving inquiry</li><li>A summative test</li><li>A constraint</li><li>A final product</li></ol><div class="answer-line">Answer: _____</div></div>
+
+          <div class="question-card"><div class="question-head"><span class="qno">40.</span><span class="tag k">K</span></div><p class="question-text">Which statement is the BIG IDEA of the module?</p><ol class="options" type="A"><li>Science and tech are unrelated</li><li>Industries depend on BOTH science and technology</li><li>Innovation is unnecessary</li><li>The EDP is linear</li></ol><div class="answer-line">Answer: _____</div></div>
+
+        </div>
+      </section>
+
+      <section class="blue">
+        <div class="section-title">
+          <span class="num">5</span>
+          <h2>Teacher Answer Key</h2>
+        </div>
+
+        <details>
+          <summary>Click to Reveal Complete Answer Key</summary>
+
+          <div class="answer-key-grid">
+            <div class="answer-chip">1 B</div><div class="answer-chip">2 B</div><div class="answer-chip">3 B</div><div class="answer-chip">4 B</div><div class="answer-chip">5 B</div><div class="answer-chip">6 C</div><div class="answer-chip">7 C</div><div class="answer-chip">8 C</div>
+            <div class="answer-chip">9 C</div><div class="answer-chip">10 C</div><div class="answer-chip">11 A</div><div class="answer-chip">12 B</div><div class="answer-chip">13 B</div><div class="answer-chip">14 C</div><div class="answer-chip">15 C</div><div class="answer-chip">16 B</div>
+            <div class="answer-chip">17 B</div><div class="answer-chip">18 B</div><div class="answer-chip">19 B</div><div class="answer-chip">20 A</div><div class="answer-chip">21 B</div><div class="answer-chip">22 B</div><div class="answer-chip">23 C</div><div class="answer-chip">24 B</div>
+            <div class="answer-chip">25 B</div><div class="answer-chip">26 B</div><div class="answer-chip">27 A</div><div class="answer-chip">28 B</div><div class="answer-chip">29 B</div><div class="answer-chip">30 B</div><div class="answer-chip">31 A</div><div class="answer-chip">32 B</div>
+            <div class="answer-chip">33 B</div><div class="answer-chip">34 B</div><div class="answer-chip">35 B</div><div class="answer-chip">36 B</div><div class="answer-chip">37 C</div><div class="answer-chip">38 B</div><div class="answer-chip">39 A</div><div class="answer-chip">40 B</div>
+          </div>
+        </details>
+      </section>
+
+      <section class="gold">
+        <div class="section-title">
+          <span class="num">6</span>
+          <h2>K–S–A Distribution</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Number of Items</th>
+              <th>Exam Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag k">Knowledge · K</span></td>
+              <td>18</td>
+              <td>Definitions, Engineering Design Process steps, historical eras, science and technology concepts.</td>
+            </tr>
+            <tr>
+              <td><span class="tag s">Skill · S</span></td>
+              <td>17</td>
+              <td>Applying knowledge to industry examples, scenarios, design decisions, testing, and improvement.</td>
+            </tr>
+            <tr>
+              <td><span class="tag a">Attitude · A</span></td>
+              <td>5</td>
+              <td>Perseverance, metacognition, collaboration, valuing failure, and curiosity.</td>
+            </tr>
+            <tr>
+              <td><strong>Total</strong></td>
+              <td><strong>40</strong></td>
+              <td><strong>Full 25-minute practice exam.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="rose">
+        <div class="section-title">
+          <span class="num">7</span>
+          <h2>Section-by-Section Feedback Framework</h2>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Section</th>
+              <th>Question Items</th>
+              <th>Strengths to Look For</th>
+              <th>Possible Weaknesses</th>
+              <th>Areas for Improvement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Core Vocabulary and Concepts</strong></td>
+              <td>Q1–Q3, Q12–Q13, Q15–Q17, Q26, Q30, Q40</td>
+              <td>Recognizes science, technology, innovation, prototype, criteria, and the module big idea.</td>
+              <td>May confuse science with technology, or criteria with constraints.</td>
+              <td>Review bilingual vocabulary and write one original example for each term.</td>
+            </tr>
+            <tr>
+              <td><strong>Engineering Design Process</strong></td>
+              <td>Q4, Q6, Q14, Q18–Q19, Q24–Q25, Q28–Q29, Q32–Q33</td>
+              <td>Connects actions such as brainstorming, sketching, testing, and improving to the correct EDP step.</td>
+              <td>May memorize step names but struggle with scenario-based application.</td>
+              <td>Use a flow diagram and justify each answer with “because this action shows…” reasoning.</td>
+            </tr>
+            <tr>
+              <td><strong>Historical Eras</strong></td>
+              <td>Q7–Q8, Q22</td>
+              <td>Matches steam engines, computers/Internet, AI, smartphones, and gene editing to the correct era.</td>
+              <td>May confuse Information Age and Intelligence Age.</td>
+              <td>Create a three-era timeline with one technology and one impact per era.</td>
+            </tr>
+            <tr>
+              <td><strong>Industry Applications</strong></td>
+              <td>Q9–Q11, Q20–Q21, Q23, Q27, Q31</td>
+              <td>Accurately matches technologies to healthcare, agriculture, logistics, energy, and entertainment.</td>
+              <td>May memorize examples without explaining the science behind them.</td>
+              <td>Practice: Industry → Science behind it → Technology used → Daily-life impact.</td>
+            </tr>
+            <tr>
+              <td><strong>Attitude and Communication</strong></td>
+              <td>Q34–Q39</td>
+              <td>Identifies perseverance, feedback, collaboration, self-awareness, curiosity, and communication.</td>
+              <td>May not connect attitude items to real classroom design tasks.</td>
+              <td>Use reflection cards after group work: one failure, one feedback point, one improvement.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="download-panel">
+          <div>
+            <h3>Downloadable Word Grading Report</h3>
+            <p>
+              Includes answer key, K–S–A distribution, section-by-section strengths,
+              weaknesses, improvement targets, score interpretation, and teacher feedback template.
+            </p>
+          </div>
+
+          <a class="download-button" href="Grade9_Module1_40MCQ_Practice_Exam_Grading_Report.docx" download>
+            Download Grading Report
+          </a>
+        </div>
+
+        <p style="margin-top: 14px; color: #5f6b76;">
+          Note: Save this HTML file and the Word document in the same folder for the download button to work locally.
+          If the Word document is stored elsewhere, replace the button link with the correct file path.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      Practice Exam · Module 1: Science &amp; Technology in Daily Lives · Grade 9 SMBP 3.4 · K–S–A Aligned
+    </footer>
+  </div>
+</body>
